@@ -18,6 +18,7 @@ Từ lượt 2 trở đi, orders[1] có trạng thái "Đã hủy" khiến lện
 
 ## 3. Dòng lệnh bỏ qua i += 1 và cách viết lại thân vòng lặp
 Dòng lệnh làm bỏ qua 'i +=1' là 'continue' bên trong nhánh 'if orders[i]["status"] == "Đã hủy":'.
+
 while i < len(orders):
     checked += 1
     current = orders[i]
