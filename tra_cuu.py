@@ -1,19 +1,16 @@
-"""Tra cứu đơn hàng theo mã trên Shopee."""
-
-
 def find_order(orders, code):
-    # Trả về (vị trí của đơn có mã code, số đơn đã xét).
-    # Đơn "Đã hủy" coi như không có. Không tìm thấy thì trả về (None, số đơn đã xét).
+
     i = 0
     checked = 0
-    while i < len(orders) - 1:
-        if orders[i]["status"] == "Đã hủy":
-            continue
+    while i < len(orders):
         checked += 1
-        if orders[i]["code"] == code:
-            return i, checked
+        current = orders[i]
         i += 1
-    return -1, checked
+        if current["status"] == "Đã hủy":
+            continue
+        if current["code"] == code:
+            return i - 1, checked
+    return None, checked
 
 
 if __name__ == "__main__":
